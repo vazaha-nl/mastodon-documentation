@@ -186,7 +186,7 @@ aliases: [
 ### `preview_url` {#preview_url}
 
 **Description:** The location of a scaled-down preview of the attachment.\
-**Type:** String (URL)\
+**Type:** {{<nullable>}} String (URL)\
 **Version history:**\
 0.6.0 - added
 
@@ -202,30 +202,42 @@ aliases: [
 **Description:** Metadata returned by Paperclip.\
 **Type:** Hash\
 **Version history:**\
-1.5.0 - added\
-2.3.0 - added `meta.focus`
+1.5.0 - added
 
 May contain subtrees `small` and `original`, as well as various other top-level properties.
 
-More importantly, there may be another topl-level `focus` Hash object on images as of 2.3.0, with coordinates can be used for smart thumbnail cropping -- see [Focal points for cropped media thumbnails]({{< relref "api/guidelines#focal-points" >}}) for more.
+### `meta[focus]` {{%optional%}} {#meta-focus}
+
+**Description:** Coordinates that may be used for smart thumbnail cropping -- see [Focal points for cropped media thumbnails]({{< relref "api/guidelines#focal-points" >}}) for more.\
+**Type:** {{<nullable>}} Hash or null\
+**Version history:**\
+2.3.0 - added `meta.focus`
+
+### `meta[focus][x]` {#meta-focus-x}
+
+**Description:** Horizontal focal point\
+**Type:** float
+
+### `meta[focus][y]` {#meta-focus-y}
+
+**Description:** Vertical focal point\
+**Type:** float
 
 ### `description` {#description}
 
 **Description:** Alternate text that describes what is in the media attachment, to be used for the visually impaired or when media attachments do not load.\
-**Type:** String\
+**Type:** {{<nullable>}} String, or null if alternate text was not provided for the media attachment\
 **Version history:**\
 2.0.0 - added
 
 ### `blurhash` {#blurhash}
 
 **Description:** A hash computed by [the BlurHash algorithm](https://github.com/woltapp/blurhash), for generating colorful preview thumbnails when media has not been downloaded yet.\
-**Type:** String (Blurhash)\
+**Type:** {{<nullable>}} String (Blurhash)\
 **Version history:**\
 2.8.1 - added
 
-## Deprecated attributes
-
-### `text_url` {#text_url}
+### `text_url` {{%removed%}} {#text_url}
 
 **Description:** A shorter URL for the attachment.\
 **Type:** String (URL)\

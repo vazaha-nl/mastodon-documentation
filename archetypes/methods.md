@@ -1,6 +1,6 @@
 ---
 title: "{{ replace .Name "-" " " | title }}"
-description: 
+description:
 menu:
   docs:
     parent: methods
@@ -27,25 +27,25 @@ x.x.x - added
 ##### Path parameters
 
 :id
-: {{<required>}} String. The ID of the SOMETHING in the database.
+: {{<required>}} String. The ID of the SOMETHING.
 
 ##### Headers
 
 Authorization
-: {{<required>}} Provide this header with `Bearer <user token>` to gain authorized access to this API method.
+: {{<required>}} Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
 
 ##### Query parameters
 
 **Internal parameter.** Use HTTP `Link` header for pagination.
 
-max_id 
-: String. Return results older than ID.
+max_id
+: String. All results returned will be lesser than this ID. In effect, sets an upper bound on results.
 
 since_id
-: String. Return results newer than ID.
+: String. All results returned will be greater than this ID. In effect, sets a lower bound on results.
 
 min_id
-: String. Return results immediately newer than ID.
+: String. Returns results immediately newer than this ID. In effect, sets a cursor at this ID and paginates forward.
 
 limit
 : Integer. Maximum number of results to return. Defaults to 20 statuses or 40 accounts. Max twice the default limit.
@@ -76,7 +76,7 @@ Invalid or missing Authorization header.
 
 ##### 403: Forbidden
 
-Authorized user is missing a permission, or invalid or missing Authorization header
+Authorized user is missing a permission, or invalid or missing Authorization header.
 
 ```json
 {
@@ -86,7 +86,7 @@ Authorized user is missing a permission, or invalid or missing Authorization hea
 
 ##### 404: Not found
 
-SOMETHING is not owned by you or does not exist
+SOMETHING is not owned by you or does not exist.
 
 ```json
 {

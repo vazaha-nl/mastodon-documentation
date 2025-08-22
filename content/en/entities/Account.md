@@ -48,7 +48,9 @@ aliases: [
   "followers_count": 547,
   "following_count": 404,
   "statuses_count": 28468,
-  "last_status_at": "2019-11-17T00:02:23.693Z",
+  "last_status_at": "2019-11-17",
+  "indexable": true,
+  "roles": [],
   "emojis": [
     {
       "shortcode": "ms_rainbow_flag",
@@ -119,10 +121,17 @@ aliases: [
 
 ### `url` {#url}
 
-**Description:** The location of the user's profile page.\
-**Type:** String (URL)\
+**Description:** The location of the user's profile page (web interface URL).\
+**Type:** {{<nullable>}} String (URL)\
 **Version history:**\
 0.1.0 - added
+
+### `uri` {#uri}
+
+**Description:** The user's ActivityPub actor identifier (used for federation).\
+**Type:** String (URL)\
+**Version history:**\
+4.2.0 - added
 
 ### `display_name` {#display_name}
 
@@ -154,7 +163,7 @@ aliases: [
 
 ### `header` {#header}
 
-**Description:** An image banner that is shown above the profile and in profile cards.\
+**Description:** An image banner that is shown above the profile and in profile cards. Will end `/headers/original/missing.png` if the user has not set a header image.\
 **Type:** String (URL)\
 **Version history:**\
 0.1.0 - added
@@ -189,7 +198,7 @@ aliases: [
 
 ### `bot` {#bot}
 
-**Description:** Indicates that the account may perform automated actions, may not be monitored, or identifies as a robot.\
+**Description:** Indicates that the account may perform automated actions, may not be monitored, or identifies as a robot. This is determined by the account's `actor_type` being set to 'Application' or 'Service'.\
 **Type:** Boolean\
 **Version history:**\
 2.4.0 - added
@@ -208,6 +217,13 @@ aliases: [
 **Version history:**\
 3.1.0 - added
 
+### `indexable` {#indexable}
+
+**Description:** Whether the account allows indexing by search engines.\
+**Type:** Boolean\
+**Version history:**\
+4.3.0 - added
+
 ### `noindex` {{%optional%}} {#noindex}
 
 **Description:** Whether the local user has opted out of being indexed by search engines.\
@@ -218,14 +234,21 @@ aliases: [
 ### `moved` {{%optional%}} {#moved}
 
 **Description:** Indicates that the profile is currently inactive and that its user has moved to a new account.\
-**Type:** {{<nullable>}} [Account]({{< relref "entities/Account" >}}), or null if the profile is suspended.\
+**Type:** {{<nullable>}} [Account]({{< relref "entities/Account" >}}), or null if the profile has not moved or is suspended.\
 **Version history:**\
 2.1.0 - added
+
+### `memorial` {{%optional%}} {#memorial}
+
+**Description:** An extra attribute returned only when an account is memorialized (when `memorial` is true).\
+**Type:** Boolean\
+**Version history:**\
+4.2.0 - added
 
 ### `suspended` {{%optional%}} {#suspended}
 
 **Description:** An extra attribute returned only when an account is suspended.\
-**Type:**  Boolean\
+**Type:** Boolean\
 **Version history:**\
 3.3.0 - added
 
@@ -239,7 +262,7 @@ aliases: [
 ### `created_at` {#created_at}
 
 **Description:** When the account was created.\
-**Type:** String (ISO 8601 Datetime)\
+**Type:** String ([Datetime](/api/datetime-format#datetime))\
 **Version history:**\
 0.1.0 - added\
 3.4.0 - now resolves to midnight instead of an exact time
@@ -247,7 +270,7 @@ aliases: [
 ### `last_status_at` {#last_status_at}
 
 **Description:** When the most recent status was posted.\
-**Type:** {{<nullable>}} String (ISO 8601 Date), or null if no statuses\
+**Type:** {{<nullable>}} String ([Date](/api/datetime-format#date)), or null if no statuses\
 **Version history:**\
 3.0.0 - added\
 3.1.0 - now returns date only, no time
@@ -273,6 +296,20 @@ aliases: [
 **Version history:**\
 0.1.0 - added
 
+### `hide_collections` {#hide_collections}
+
+**Description:** Whether the user hides the contents of their follows and followers collections.\
+**Type:** {{<nullable>}} Boolean\
+**Version history:**\
+4.3.0 - added
+
+### `roles` {#roles}
+
+**Description:** An array of roles assigned to the user that are publicly visible (highlighted roles only), if the account is local. Will be an empty array if no roles are highlighted or if the account is remote.\
+**Type:** Array of [AccountRole](#AccountRole)\
+**Version history:**\
+4.1.0 - added
+
 ## CredentialAccount entity attributes {#CredentialAccount}
 
 ```json
@@ -284,7 +321,10 @@ aliases: [
   // ...
   "note": "<p>i have approximate knowledge of many things. perpetual student. (nb/ace/they)</p><p>xmpp/email: a@trwnh.com<br /><a href=\"https://trwnh.com\" target=\"_blank\" rel=\"nofollow noopener noreferrer\"><span class=\"invisible\">https://</span><span class=\"\">trwnh.com</span><span class=\"invisible\"></span></a><br />help me live: <a href=\"https://liberapay.com/trwnh\" target=\"_blank\" rel=\"nofollow noopener noreferrer\"><span class=\"invisible\">https://</span><span class=\"\">liberapay.com/trwnh</span><span class=\"invisible\"></span></a> or paypal</p><p>- my triggers are moths and glitter<br />- i have all notifs except mentions turned off, so please interact if you wanna be friends! i literally will not notice otherwise<br />- dm me if i did something wrong, so i can improve<br />- purest person on fedi, do not lewd in my presence</p>",
   // ...
+  "indexable": true,
+  "roles": [],
   "source": {
+    "attribution_domains": ["example.com", "example.net"],
     "privacy": "public",
     "sensitive": false,
     "language": "",
@@ -311,7 +351,10 @@ aliases: [
         "verified_at": null
       }
     ],
-    "follow_requests_count": 5
+    "follow_requests_count": 5,
+    "hide_collections": false,
+    "discoverable": false,
+    "indexable": true
   },
   // ...
   "fields": [
@@ -353,9 +396,16 @@ aliases: [
 **Version history:**\
 2.4.0 - added
 
+### `source[attribution_domains]` {#source-attribution_domains}
+
+**Description:** Domains of websites allowed to credit the account.\
+**Type:** Array of String\
+**Version history:**\
+4.4.0 (`mastodon` [API version]({{< relref "entities/Instance#api-versions" >}}) 3) - added
+
 #### `source[note]` {#source-note}
 
-**Description:** Profile bio, in plain-text instead of in HTML.\
+**Description:** Profile bio, in plain text instead of HTML.\
 **Type:** String\
 **Version history:**\
 1.5.0 - added
@@ -388,7 +438,7 @@ aliases: [
 #### `source[language]` {#source-language}
 
 **Description:** The default posting language for new statuses.\
-**Type:** String (ISO 639-1 language two-letter code) or empty string\
+**Type:** String (ISO 639-1 language two-letter code, or empty string)\
 **Version history:**\
 2.4.2 - added
 
@@ -399,9 +449,30 @@ aliases: [
 **Version history:**\
 3.0.0 - added
 
+#### `source[hide_collections]` {#source-hide_collections}
+
+**Description:** Whether the user hides the contents of their follows and followers collections.\
+**Type:** {{<nullable>}} Boolean\
+**Version history:**\
+4.1.0 - added
+
+#### `source[discoverable]` {#source-discoverable}
+
+**Description:** Whether the account has opted into discovery features such as the profile directory.\
+**Type:** {{<nullable>}} Boolean\
+**Version history:**\
+3.1.0 - added
+
+#### `source[indexable]` {#source-indexable}
+
+**Description:** Whether public posts should be searchable to anyone.\
+**Type:** Boolean\
+**Version history:**\
+4.3.0 - added
+
 ### `role` {#role}
 
-**Description:** The role assigned to the currently authorized user.\
+**Description:** The complete role assigned to the currently authorized user, including permissions and highlighted status.\
 **Type:** [Role]({{< relref "entities/Role" >}})\
 **Version history:**\
 4.0.0 - added
@@ -411,9 +482,34 @@ aliases: [
 ### `mute_expires_at` {#mute_expires_at}
 
 **Description:** When a timed mute will expire, if applicable.\
-**Type:** {{<nullable>}} String (ISO 8601 Datetime), or null if the mute is indefinite\
+**Type:** {{<nullable>}} String ([Datetime](/api/datetime-format#datetime)), or null if the mute is indefinite\
 **Version history:**\
 3.3.0 - added
+
+## AccountRole entity attributes {#AccountRole}
+
+The simplified role entity returned in the Account `roles` array, containing only public role information.
+
+### `id` {#accountrole-id}
+
+**Description:** The ID of the Role in the database.\
+**Type:** String\
+**Version history:**\
+4.1.0 - added
+
+### `name` {#accountrole-name}
+
+**Description:** The name of the role.\
+**Type:** String\
+**Version history:**\
+4.1.0 - added
+
+### `color` {#accountrole-color}
+
+**Description:** The hex code assigned to this role. If no hex code is assigned, the string will be empty.\
+**Type:** String\
+**Version history:**\
+4.1.0 - added
 
 ## Field entity attributes {#Field}
 
@@ -434,7 +530,7 @@ aliases: [
 ### `verified_at` {#verified_at}
 
 **Description:** Timestamp of when the server verified a URL value for a rel="me" link.\
-**Type:** {{<nullable>}} String (ISO 8601 Datetime) if `value` is a verified URL. Otherwise, null.\
+**Type:** {{<nullable>}} String ([Datetime](/api/datetime-format#datetime)) if `value` is a verified URL. Otherwise, null.\
 **Version history:**\
 2.6.0 - added
 

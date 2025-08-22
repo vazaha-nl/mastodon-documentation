@@ -38,7 +38,7 @@ Fetch all lists that the user owns.
 ##### Headers
 
 Authorization
-: {{<required>}} Provide this header with `Bearer <user token>` to gain authorized access to this API method.
+: {{<required>}} Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
 
 #### Response
 ##### 200: OK
@@ -50,12 +50,14 @@ Use `id` as a parameter for related API calls.
   {
     "id": "12249",
     "title": "Friends",
-    "replies_policy": "followed"
+    "replies_policy": "followed",
+    "exclusive": false
   },
   {
     "id": "13585",
     "title": "test",
-    "replies_policy": "list"
+    "replies_policy": "list",
+    "exclusive": true
   }
 ]
 ```
@@ -78,7 +80,7 @@ Invalid or missing Authorization header.
 GET /api/v1/lists/:id HTTP/1.1
 ```
 
-Fetch the list with the given ID. Used for verifying the title of a list, and which replies to show within that list.
+Fetch the list with the given ID.
 
 **Returns:** [List]({{< relref "entities/list" >}})\
 **OAuth:** User token + `read:lists`\
@@ -90,23 +92,24 @@ Fetch the list with the given ID. Used for verifying the title of a list, and wh
 ##### Path parameters
 
 :id
-: {{<required>}} String. The ID of the List in the database.
+: {{<required>}} String. The ID of the list.
 
 ##### Headers
 
 Authorization
-: {{<required>}} Provide this header with `Bearer <user token>` to gain authorized access to this API method.
+: {{<required>}} Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
 
 #### Response
 ##### 200: OK
 
-The list 12249 exists and is owned by you
+The list 12249 exists and is owned by you.
 
 ```json
 {
   "id": "12249",
   "title": "Friends",
-  "replies_policy": "followed"
+  "replies_policy": "followed",
+  "exclusive": false
 }
 ```
 
@@ -144,13 +147,14 @@ Create a new list.
 **OAuth:** User token + `write:lists`\
 **Version history:**\
 2.1.0 - added\
-3.3.0 - added `replies_policy`
+3.3.0 - added `replies_policy`\
+4.2.0 - added `exclusive`
 
 #### Request
 ##### Headers
 
 Authorization
-: {{<required>}} Provide this header with `Bearer <user token>` to gain authorized access to this API method.
+: {{<required>}} Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
 
 ##### Form data parameters
 
@@ -159,6 +163,9 @@ title
 
 replies_policy
 : String. One of `followed`, `list`, or `none`. Defaults to `list`.
+
+exclusive
+: Boolean. Whether members of this list need to get removed from the “Home” feed.
 
 #### Response
 ##### 200: OK
@@ -169,7 +176,8 @@ A sample list was created with a `title` of "test".
 {
   "id": "13585",
   "title": "test",
-  "replies_policy": "list"
+  "replies_policy": "list",
+  "exclusive": false
 }
 ```
 
@@ -185,7 +193,7 @@ Invalid or missing Authorization header.
 
 ##### 422: Unprocessable entity
 
-If the title is missing:
+If the `title` is missing:
 
 ```json
 {
@@ -193,7 +201,7 @@ If the title is missing:
 }
 ```
 
-If the replies_policy is not understood:
+If the `replies_policy` is not understood:
 
 ```json
 {
@@ -210,25 +218,26 @@ If the replies_policy is not understood:
 PUT /api/v1/lists/:id HTTP/1.1
 ```
 
-Change the title of a list, or which replies to show.
+Change the properties of a list.
 
 **Returns:** [List]({{< relref "entities/list" >}})\
 **OAuth:** User token + `write:lists`\
 **Version history:**\
 2.1.0 - added\
 3.3.0 - added `replies_policy`
+4.2.0 - added `exclusive`
 
 #### Request
 
 ##### Path parameters
 
 :id
-: {{<required>}} String. The ID of the List in the database.
+: {{<required>}} String. The ID of the list.
 
 ##### Headers
 
 Authorization
-: {{<required>}} Provide this header with `Bearer <user token>` to gain authorized access to this API method.
+: {{<required>}} Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
 
 ##### Form data parameters
 
@@ -238,16 +247,20 @@ title
 replies_policy
 : String. One of `followed`, `list`, or `none`. Defaults to `list`.
 
+exclusive
+: Boolean. Whether members of this list need to get removed from the “Home” feed.
+
 #### Response
 ##### 200: OK
 
-The `title` of list 13585 was successfully updated to "testing"
+The `title` of list 13585 was successfully updated to "testing".
 
 ```json
 {
   "id": "13585",
   "title": "test",
-  "replies_policy": "list"
+  "replies_policy": "list",
+  "exclusive": false
 }
 ```
 
@@ -287,7 +300,7 @@ If the `replies_policy` is not understood:
 DELETE /api/v1/lists/:id HTTP/1.1
 ```
 
-**Returns:** empty object\
+**Returns:** Empty\
 **OAuth:** User token + `write:lists`\
 **Version history:**\
 2.1.0 - added
@@ -297,17 +310,17 @@ DELETE /api/v1/lists/:id HTTP/1.1
 ##### Path parameters
 
 :id
-: {{<required>}} String. The ID of the List in the database.
+: {{<required>}} String. The ID of the list.
 
 ##### Headers
 
 Authorization
-: {{<required>}} Provide this header with `Bearer <user token>` to gain authorized access to this API method.
+: {{<required>}} Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
 
 #### Response
 ##### 200: OK
 
-List was successfully deleted
+The list was successfully deleted.
 
 ```json
 {}
@@ -353,16 +366,16 @@ GET /api/v1/lists/:id/accounts HTTP/1.1
 ##### Path parameters
 
 :id
-: {{<required>}} String. The ID of the List in the database.
+: {{<required>}} String. The ID of the list.
 
 ##### Headers
 
 Authorization
-: {{<required>}} Provide this header with `Bearer <user token>` to gain authorized access to this API method.
+: {{<required>}} Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
 
 ##### Query parameters
 
-max_id 
+max_id
 : **Internal parameter.** Use HTTP `Link` header for pagination.
 
 since_id
@@ -449,7 +462,7 @@ POST /api/v1/lists/:id/accounts HTTP/1.1
 
 Add accounts to the given list. Note that the user must be following these accounts.
 
-**Returns:** empty object\
+**Returns:** Empty\
 **OAuth:** User token + `write:lists`\
 **Version history:**\
 2.1.0 - added
@@ -459,12 +472,12 @@ Add accounts to the given list. Note that the user must be following these accou
 ##### Path parameters
 
 :id
-: {{<required>}} String. The ID of the List in the database.
+: {{<required>}} String. The ID of the list.
 
 ##### Headers
 
 Authorization
-: {{<required>}} Provide this header with `Bearer <user token>` to gain authorized access to this API method.
+: {{<required>}} Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
 
 ##### Form data parameters
 
@@ -490,7 +503,7 @@ Invalid or missing Authorization header.
 
 ##### 404: Not found
 
-You are not following a given account ID, or you do not own the list ID, or list/account ID does not exist
+You are not following a given account ID, or you do not own the list ID, or list/account ID does not exist.
 
 ```json
 {
@@ -500,7 +513,7 @@ You are not following a given account ID, or you do not own the list ID, or list
 
 ##### 422: Unprocessable entity
 
-An Account with one of the provided IDs is already in the list
+An Account with one of the provided IDs is already in the list.
 
 ```json
 {
@@ -518,7 +531,7 @@ DELETE /api/v1/lists/:id/accounts HTTP/1.1
 
 Remove accounts from the given list.
 
-**Returns:** empty object\
+**Returns:** Empty\
 **OAuth:** User token + `write:lists`\
 **Version history:**\
 2.1.0 - added
@@ -528,12 +541,12 @@ Remove accounts from the given list.
 ##### Path parameters
 
 :id
-: {{<required>}} String. The ID of the List in the database.
+: {{<required>}} String. The ID of the list.
 
 ##### Headers
 
 Authorization
-: {{<required>}} Provide this header with `Bearer <user token>` to gain authorized access to this API method.
+: {{<required>}} Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
 
 ##### Form data parameters
 
@@ -561,7 +574,7 @@ Invalid or missing Authorization header.
 
 ##### 404: Not found
 
-List is not owned by you or does not exist
+List is not owned by you or does not exist.
 
 ```json
 {

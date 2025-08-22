@@ -30,19 +30,22 @@ RAILS_ENV=production bin/tootctl help
 
 ### `tootctl self-destruct` {#self-destruct}
 
-Erase this server from the federation by broadcasting account Delete activities to all known other servers. This allows a "clean exit" from running a Mastodon server, as it leaves next to no cache behind on other servers. This command is always interactive and requires confirmation twice.
+Erase this server from the federation by broadcasting account `Delete` activities to all known other servers. This allows a "clean exit" from running a Mastodon server, as it leaves next to no cache behind on other servers. This command is always interactive and requires confirmation twice.
 
-No local data is actually deleted, because emptying the database or deleting the entire VPS is faster. If you run this command then continue to operate the instance anyway, then there will be a state mismatch that might lead to glitches and issues with federation.
+Prior to Mastodon 4.3.0, deletion jobs are enqueued immediately when running this command. Since Mastodon 4.3.0, this command will instead print out instructions to switch the server to self-destruct mode, which is responsible for sending the `Delete` activities. When a server is in self-destruct mode, it will also allow its users to log in and download their data, but it will not allow them to perform any other action. Calling `tootctl self-destruct` again on a server in self-destruct mode will print information on the progress of the self-destruction process.
+
+No local data is actually deleted because emptying the database or deleting the entire VPS is faster. If you run this command and then continue to operate the instance anyway, then there will be a state mismatch that might lead to glitches and issues with federation.
 
 {{< hint style="danger" >}}
 **Make sure you know exactly what you are doing before running this command.** This operation is NOT reversible, and it can take a long time. The server will be in a BROKEN STATE after this command finishes. A running Sidekiq process is required, so do not shut down the server until the queues are fully cleared.
 {{< /hint >}}
 
-`--dry-run`
-: Print expected results only, without performing any actions.
+`--dry-run` {{%removed%}}
+: Print expected results only, without performing any actions. Removed in 4.3.0
 
 **Version history:**\
-2.8.0 - added
+2.8.0 - added\
+4.3.0 - removed `--dry-run`, introduced self-destruct mode
 
 
 ---
@@ -86,7 +89,7 @@ Generate and broadcast new RSA keys, as part of security maintenance.
 
 ### `tootctl accounts create` {#accounts-create}
 
-Create a new user account with given `USERNAME` and provided `--email`.
+Create a new user account with the given `USERNAME` and provided `--email`.
 
 `USERNAME`
 : Local username for the new account. {{<required>}}
@@ -146,7 +149,7 @@ Modify a user account's role, email, active status, approval mode, or 2FA requir
 : Approve `USERNAME`'s account, if you are/were in approval mode.
 
 `--disable-2fa`
-: Remove additional factors and allow login with password.
+: Remove additional factors and allow login with a password.
 
 `--reset-password`
 : Resets the password of the given account.
@@ -165,7 +168,7 @@ Modify a user account's role, email, active status, approval mode, or 2FA requir
 
 ### `tootctl accounts delete` {#accounts-delete}
 
-Delete a user account with given USERNAME.
+Delete a user account with the given USERNAME.
 
 `USERNAME`
 : Local username for the new account. {{<required>}}
@@ -179,7 +182,7 @@ Delete a user account with given USERNAME.
 
 ### `tootctl accounts backup` {#accounts-backup}
 
-Request a backup for a user account with given USERNAME. The backup will be created in Sidekiq asynchronously, and the user will receive an email with a link to it once it's done.
+Request a backup for a user account with the given USERNAME. The backup will be created in Sidekiq asynchronously, and the user will receive an email with a link to it once it's done.
 
 `USERNAME`
 : Local username for the new account. {{<required>}}
@@ -207,7 +210,7 @@ Remove remote accounts that no longer exist. Queries every single remote account
 **Version history:**\
 2.6.0 - added\
 2.8.0 - add `--dry-run`\
-3.5.0 - add ability to pass specific domains
+3.5.0 - add the ability to pass specific domains
 
 
 ---
@@ -230,7 +233,7 @@ Refetch remote user data and files for one or multiple accounts.
 : The number of workers to use for this task. Defaults to N=5.
 
 `--verbose`
-: Print additional information while task is processing.
+: Print additional information while a task is processing.
 
 `--dry-run`
 : Print expected results only, without performing any actions.
@@ -335,6 +338,23 @@ Approve new registrations when instance is in approval mode.
 
 `--all`
 : Approve all pending registrations.
+
+**Version history:**\
+2.8.0 - added
+
+
+---
+
+
+### `tootctl accounts prune` {#accounts-prune}
+
+Prune remote accounts that never interacted with local users
+
+`--concurrency N`
+: The number of workers to use for this task. Defaults to N=5.
+
+`--dry-run`
+: Print expected results only, without performing any actions.
 
 **Version history:**\
 2.8.0 - added
@@ -557,7 +577,7 @@ Imports custom emoji from a .tar.gz archive at a given path. The archive should 
 
 ### `tootctl emoji purge` {#emoji-purge}
 
-Remove all custom emoji.
+Remove all custom emojis.
 
 `--remote-only`
 : If provided, remove only from remote domains.
@@ -669,7 +689,7 @@ Removes locally cached copies of media attachments, avatars or profile headers f
 
 **Version history:**\
 2.5.0 - added\
-2.6.2 - show freed disk space
+2.6.2 - show freed disk space\
 4.1.0 - added --prune-profiles, --remove-headers, and --include-follows.
 
 
@@ -703,7 +723,7 @@ Scans for files that do not belong to existing media attachments, and remove the
 
 ### `tootctl media refresh` {#media-refresh}
 
-Refetch remote media attachments from other servers. You must specify the source of media attachments with either `--status`, `--account`, or `--domain`. If an attachment already exists in the database, it will not be overwritten unless you use `--force`.
+Refetch remote media attachments from other servers. You must specify the source of media attachments with either `--status`, `--account`, `--domain`, or `--days`. If an attachment already exists in the database, it will not be overwritten unless you use `--force`.  
 
 `--account ACCT`
 : String `username@domain` handle of the account
@@ -714,6 +734,9 @@ Refetch remote media attachments from other servers. You must specify the source
 `--status ID`
 : Local numeric ID of the status in the database.
 
+`--days N`
+: The number of days to limit this task to.
+  
 `--concurrency N`
 : The number of workers to use for this task. Defaults to 5.
 
@@ -728,7 +751,8 @@ Refetch remote media attachments from other servers. You must specify the source
 
 **Version history:**\
 3.0.0 - added\
-3.0.1 - add `--force` and skip already downloaded attachments by default
+3.0.1 - add `--force` and skip already downloaded attachments by default\
+4.0.0 - add `--days`
 
 
 ---
@@ -738,7 +762,7 @@ Refetch remote media attachments from other servers. You must specify the source
 
 Calculate disk space consumed by Mastodon.
 
-**Version history:**
+**Version history:**\
 3.0.1 - added
 
 
@@ -803,19 +827,30 @@ Remove local thumbnails for preview cards.
 Create or update an Elasticsearch index and populate it. If Elasticsearch is empty, this command will create the necessary indices and then import data from the database into those indices. This command will also upgrade indices if the underlying schema has been changed since the last run.
 
 `--batch-size`
-: Defaults to 1000. A lower batch size can make ElasticSearch process records more quickly.
+: Defaults to 100. A higher batch size can make Elasticsearch process records more quickly, with less load on the PostgreSQL database, but can increase memory pressure on the Elasticsearch nodes during indexing.
 
 `--only INDEX`
-: Specify an index name [`accounts`, `tags`, `statuses`] to create or update only that index.
+: Specify an index name [`instances`, `accounts`, `tags`, `statuses`, `public_statuses`] to create or update only that index.
 
 `--concurrency N`
-: Parallelize execution of the command on multiple threads. Defaults to N=2.
+: Parallelize execution of the command on multiple threads. Defaults to 5.
 
-**Version history:**
+`--import`
+:Import data from the database to the index
+ 
+`--clean`
+:Remove outdated documents from the index
+
+`--reset-chewy`
+:Reset Chewy's internal index
+
+**Version history:**\
 2.8.0 - added\
-3.0.0 - add `--processes` for parallelization
+3.0.0 - add `--processes` for parallelization\
 3.3.0 - options changed\
-3.5.0 - add `--batch-size`
+3.5.0 - add `--batch-size`\
+3.5.3 - switched `--batch-size` default from 1000 to 100 and `--concurrency` from 2 to 5, added `--import` and `--clean`\
+4.2.0 - added `instances` and `public_statuses` options to `--only`, added `--reset-chewy`
 
 
 ---

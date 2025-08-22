@@ -72,7 +72,7 @@ aliases: [
 ### `action_taken_at` {#action_taken_at}
 
 **Description:** When an action was taken against the report.\
-**Type:** {{<nullable>}} String (ISO 8601 Datetime) or null\
+**Type:** {{<nullable>}} String ([Datetime](/api/datetime-format#datetime)) or null\
 **Version history:**\
 4.0.0 - added
 
@@ -81,10 +81,12 @@ aliases: [
 **Description:** The generic reason for the report.\
 **Type:** String (Enumerable oneOf)\
 `spam` = Unwanted or repetitive content\
+`legal` = Illegal content\
 `violation` = A specific rule was violated\
 `other` = Some other reason\
 **Version history:**\
-4.0.0 - added
+4.0.0 - added\
+4.2.0 - add `legal` category
 
 ### `comment` {#comment}
 
@@ -103,7 +105,7 @@ aliases: [
 ### `created_at` {#created_at}
 
 **Description:** When the report was created.\
-**Type:** String (ISO 8601 Datetime)\
+**Type:** String ([Datetime](/api/datetime-format#datetime))\
 **Version history:**\
 4.0.0 - added
 

@@ -14,6 +14,7 @@ Remember to check how recently the library was updated, and whether it includes 
 ## Arduino / ESP32 / IoT {#arduino-iot}
 
 * [lyuba](https://github.com/ringtailsoftware/lyuba)
+
 ## C# (.NET Standard) {#c-net-standard}
 
 * [MastodonAPI](https://github.com/golf1052/MastodonAPI)
@@ -23,25 +24,18 @@ Remember to check how recently the library was updated, and whether it includes 
 * [mastodon-api-cs](https://github.com/pawotter/mastodon-api-cs)
 * [Mastodon.Net](https://github.com/Tlaster/Mastodon.Net)
 
-## C++ {#c}
-
-* [mastodonpp](https://schlomp.space/tastytea/mastodonpp)
-
 ## Common Lisp {#common-lisp}
 
-* [mastodon-cl](https://github.com/compufox/mastodon-cl)
 * [tooter](https://github.com/Shinmera/tooter)
 
-## Crystal {#crystal}
+## Dart {#dart}
 
-* [mastodon-api-crystal](https://github.com/renatolond/mastodon-api-crystal)
-
-## Dart
-
+* [mastodon_dart](https://pub.dev/packages/mastodon_dart)
 * [mastodon-api](https://github.com/mastodon-dart/mastodon-api)
 * [mastodon-oauth](https://github.com/mastodon-dart/mastodon-oauth2)
 * [mastodon](https://github.com/mykdavies/Mastodon)
 * [dartodon](https://github.com/darkcl/dartodon)
+* [mastodon_entities](https://github.com/MahanRahmati/mastodon-entities)
 
 ## Elixir {#elixir}
 
@@ -72,14 +66,12 @@ Remember to check how recently the library was updated, and whether it includes 
 * [megalodon](https://github.com/h3poteto/megalodon)
 * [masto.js](https://github.com/neet/masto.js)
 * [libodonjs](https://github.com/Zatnosk/libodonjs)
+* [pl-api](https://codeberg.org/mkljczk/pl-fe/src/branch/develop/packages/pl-api)
+* [tsl-mastodon](https://github.com/typescriptlibs/tsl-mastodon-api)
 
 ## JavaScript (Browser) {#javascript-browser}
 
 * [mastodon.js](https://github.com/Kirschn/mastodon.js)
-
-## JavaScript (Node.js) {#javascript-node-js}
-
-* [mastodon-api](https://github.com/vanita5/mastodon-api)
 
 ## Kotlin {#kotlin}
 
@@ -100,6 +92,7 @@ Remember to check how recently the library was updated, and whether it includes 
 
 ## PHP {#php}
 
+* [mastodon-api-client](https://github.com/vazaha-nl/mastodon-api-client)
 * [Phediverse Mastodon REST Client](https://github.com/phediverse/mastodon-rest)
 * [TootoPHP](https://framagit.org/MaxKoder/TootoPHP)
 * [oauth2-mastodon](https://github.com/lrf141/oauth2-mastodon)
@@ -107,7 +100,7 @@ Remember to check how recently the library was updated, and whether it includes 
 * [mastodon-api-php-oauth](https://github.com/yks118/Mastodon-api-php-oauth)
 * [mastodon-api-php](https://github.com/colorfield/mastodon-api-php)
 * [Mastodon API for Laravel](https://github.com/kawax/laravel-mastodon-api)
-* [Mastodon for Drupal](https://github.com/colorfield/mastodon)
+* [Mastodon for Drupal](https://www.drupal.org/project/mastodon)
 * [Mastodon for Socialite](https://github.com/kawax/socialite-mastodon)
 
 ## PowerShell {#powershell}
@@ -148,10 +141,4 @@ Remember to check how recently the library was updated, and whether it includes 
 * [Mastodon.swift](https://github.com/Swiftodon/Mastodon.swift)
 * [MastodonKit](https://github.com/MastodonKit/MastodonKit)
 * [tootsdk](https://github.com/tootsdk/tootsdk)
-* [MastodonAPI](https://github.com/li-bei/MastodonAPI)
-
-## TypeScript {#typescript}
-
-* [tsl-mastodon](https://github.com/typescriptlibs/tsl-mastodon-api)
-
-
+* [Swinub](https://github.com/noppefoxwolf/Swinub)
