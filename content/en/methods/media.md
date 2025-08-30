@@ -286,6 +286,39 @@ Delete a media attachment that is not currently attached to a status.
 Authorization
 : {{<required>}} Provide this header with `Bearer <user_token>` to gain authorized access to this API method.
 
+#### Response
+##### 200: OK
+
+The media attachment was successfully deleted.
+
+```json
+{}
+```
+
+##### 401: Unauthorized
+
+Invalid or missing Authorization header.
+
+```json
+{
+  "error": "The access token is invalid"
+}
+```
+
+##### 404: Not found
+
+List does not exist or is not owned by you
+
+
+```json
+{
+  "error": "Record not found"
+}
+```
+
+---
+
+
 ## Update media attachment {#update}
 
 ```http

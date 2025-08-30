@@ -13,7 +13,7 @@ menu:
 #TableOfContents ul ul ul {display: none}
 </style>
 
-## Delete profile avatar
+## Delete profile avatar {#delete}
 
 ```http
 DELETE /api/v1/profile/avatar HTTP/1.1
