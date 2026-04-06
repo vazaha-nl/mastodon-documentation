@@ -28,7 +28,7 @@ aliases: [
 ### `account` {{%nullable%}} {#account}
 
 **Description:** The fediverse account of the author.\
-**Type:** [Account]({{< relref "entities/Account">}})\
+**Type:** {{<nullable>}} [Account]({{< relref "entities/Account">}})\
 **Version history:**\
 4.3.0 - added
 
